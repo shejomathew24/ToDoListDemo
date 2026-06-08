@@ -1,0 +1,100 @@
+<!-- Toolbar -->
+<mat-toolbar color="primary">
+  <mat-icon>check_circle</mat-icon>
+  <span style="margin-left: 8px">Todo List</span>
+  <span style="flex: 1"></span>
+  <span style="font-size: 0.85rem; opacity: 0.85">
+    {{ pendingCount }} pending &nbsp;·&nbsp; {{ completedCount }} done
+  </span>
+</mat-toolbar>
+
+<div class="page-wrapper">
+
+  <!-- Form Card — animates on page load via CSS, pulses on mode switch via @formMode -->
+  <mat-card class="form-card card-enter">
+    <mat-card-header>
+      <mat-card-title [@formMode]="editingId !== null ? 'edit' : 'add'">
+        <mat-icon>{{ editingId !== null ? 'edit' : 'add_task' }}</mat-icon>
+        {{ editingId !== null ? 'Edit Todo' : 'New Todo' }}
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form (ngSubmit)="submit()" #todoForm="ngForm">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Title</mat-label>
+          <input matInput [(ngModel)]="formData.title" name="title" required placeholder="What needs to be done?" />
+          <mat-icon matSuffix>title</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Description</mat-label>
+          <textarea matInput [(ngModel)]="formData.description" name="description"
+            placeholder="Add details (optional)" rows="2"></textarea>
+          <mat-icon matSuffix>notes</mat-icon>
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="submit" [disabled]="todoForm.invalid">
+            <mat-icon>{{ editingId !== null ? 'save' : 'add' }}</mat-icon>
+            {{ editingId !== null ? 'Update' : 'Add Todo' }}
+          </button>
+          <button mat-stroked-button type="button" (click)="reset()" *ngIf="editingId !== null">
+            <mat-icon>cancel</mat-icon> Cancel
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Todo List Card — delayed CSS entrance -->
+  <mat-card class="list-card card-enter card-enter-delay">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>list_alt</mat-icon>
+        All Todos
+        <span class="badge">{{ todos.length }}</span>
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <mat-list *ngIf="todos.length > 0; else noData">
+        <ng-container *ngFor="let todo of todos; let last = last">
+          <!-- @todoItem drives enter (slide-left) and leave (slide-right + fade) -->
+          <mat-list-item [@todoItem] class="todo-item" [class.completed]="todo.completed">
+            <mat-checkbox
+              [checked]="todo.completed"
+              (change)="toggleComplete(todo)"
+              color="primary"
+              matListItemIcon>
+            </mat-checkbox>
+
+            <div matListItemTitle [class.strike]="todo.completed">{{ todo.title }}</div>
+            <div matListItemLine *ngIf="todo.description" class="todo-desc">{{ todo.description }}</div>
+
+            <div matListItemMeta class="todo-actions">
+              <mat-chip-listbox *ngIf="todo.completed">
+                <mat-chip selected color="accent" disabled>Done</mat-chip>
+              </mat-chip-listbox>
+              <button mat-icon-button color="accent" (click)="edit(todo)" matTooltip="Edit">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="delete(todo.id!)" matTooltip="Delete">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </mat-list-item>
+          <mat-divider *ngIf="!last"></mat-divider>
+        </ng-container>
+      </mat-list>
+
+      <ng-template #noData>
+        <div class="empty-state" [@emptyState]>
+          <mat-icon>inbox</mat-icon>
+          <p>No todos yet. Add one above!</p>
+        </div>
+      </ng-template>
+    </mat-card-content>
+  </mat-card>
+
+</div>
