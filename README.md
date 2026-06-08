@@ -91,3 +91,5 @@ ng serve
 ---
 
 <p align="center">Made with ❤️ using Spring Boot & Angular</p>
+
+<img width="2856" height="1012" alt="image" src="https://github.com/user-attachments/assets/46d5590c-045c-43d5-a557-ab8e96ba7c14" />
