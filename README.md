@@ -1,48 +1,73 @@
-# ToDoList Demo
+# 📝 ToDoList Demo
 
-A full-stack Todo CRUD application built with **Spring Boot** (backend) and **Angular** (frontend).
+> A clean, full-stack Todo application with a Spring Boot REST API and Angular Material UI.
 
-## Tech Stack
+![Java](https://img.shields.io/badge/Java-17-orange?style=flat-square&logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2-brightgreen?style=flat-square&logo=springboot)
+![Angular](https://img.shields.io/badge/Angular-15-red?style=flat-square&logo=angular)
+![Angular Material](https://img.shields.io/badge/Angular%20Material-15-purple?style=flat-square&logo=angular)
+![Maven](https://img.shields.io/badge/Maven-3.9-blue?style=flat-square&logo=apachemaven)
 
-- **Backend:** Java 17, Spring Boot 3.2, Maven
-- **Frontend:** Angular 15, Angular Material
+---
 
-## Project Structure
+## ✨ Features
+
+- Create, read, update, and delete todos
+- RESTful API with Spring Boot
+- Responsive UI with Angular Material components
+- In-memory data store — no database setup required
+
+---
+
+## 🗂 Project Structure
 
 ```
-├── src/                        # Spring Boot backend
-│   └── com/example/todo/
-│       ├── Main.java
-│       ├── TodoController.java
-│       ├── TodoService.java
-│       ├── TodoDAO.java
-│       └── TodoModel.java
-├── frontend/                   # Angular frontend
+ToDoListDemo/
+├── 📁 src/com/example/todo/
+│   ├── Main.java              # Application entry point
+│   ├── TodoController.java    # REST controller
+│   ├── TodoService.java       # Business logic
+│   ├── TodoDAO.java           # Data access layer
+│   └── TodoModel.java         # Todo model
+├── 📁 frontend/               # Angular app
 │   └── src/
 ├── pom.xml
+└── README.md
 ```
 
-## API Endpoints
+---
 
-| Method | Endpoint          | Description       |
-|--------|-------------------|-------------------|
-| GET    | /api/todos        | Get all todos     |
-| GET    | /api/todos/{id}   | Get todo by ID    |
-| POST   | /api/todos        | Create a todo     |
-| PUT    | /api/todos/{id}   | Update a todo     |
-| DELETE | /api/todos/{id}   | Delete a todo     |
+## 🔌 API Reference
 
-## Getting Started
+Base URL: `http://localhost:8080`
 
-### Backend
+| Method   | Endpoint            | Description        |
+|----------|---------------------|--------------------|
+| `GET`    | `/api/todos`        | Fetch all todos    |
+| `GET`    | `/api/todos/{id}`   | Fetch todo by ID   |
+| `POST`   | `/api/todos`        | Create a new todo  |
+| `PUT`    | `/api/todos/{id}`   | Update a todo      |
+| `DELETE` | `/api/todos/{id}`   | Delete a todo      |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Java 17+
+- Node.js 16+ & npm
+- Angular CLI (`npm install -g @angular/cli`)
+
+### 1. Run the Backend
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-The API will start on `http://localhost:8080`.
+> API available at **http://localhost:8080**
 
-### Frontend
+### 2. Run the Frontend
 
 ```bash
 cd frontend
@@ -50,4 +75,19 @@ npm install
 ng serve
 ```
 
-The app will be available at `http://localhost:4200`.
+> App available at **http://localhost:4200**
+
+---
+
+## 🛠 Built With
+
+| Layer     | Technology              |
+|-----------|-------------------------|
+| Backend   | Java 17 + Spring Boot 3 |
+| Frontend  | Angular 15              |
+| UI        | Angular Material        |
+| Build     | Maven                   |
+
+---
+
+<p align="center">Made with ❤️ using Spring Boot & Angular</p>
